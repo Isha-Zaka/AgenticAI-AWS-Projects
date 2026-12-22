@@ -135,7 +135,7 @@ def lambda_handler(event, context):
         })
 
     except Exception as exc:
-        logger.error(
+        logger.exception(
             "Agent execution failed; request_id=%s error_type=%s",
             getattr(context, "aws_request_id", "unknown"),
             type(exc).__name__
